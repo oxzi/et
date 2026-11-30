@@ -201,7 +201,9 @@ int main(int argc, char *argv[]) {
     getpid(),
     start_msg_time);
 
-  (void) snprintf(start_msg, 96, "Timer started\n%s", start_msg_time);
+  (void) snprintf(start_msg, 96,
+      "Timer started, ending at: %02d:%02d:%02d\n%s",
+      end_tm.tm_hour, end_tm.tm_min, end_tm.tm_sec, start_msg_time);
   show_notification(start_msg, NOTIFY_URGENCY_LOW);
 
   free(start_msg);
